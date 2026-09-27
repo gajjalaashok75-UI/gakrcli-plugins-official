@@ -5,9 +5,15 @@ All notable changes to the official GakrCLI plugin marketplace will be documente
 ## [Unreleased]
 
 ### Added
-- Added the `docx-toolkit` external MCP plugin for creating, reading, and editing Word (.docx) documents with a full MCP server (docx_create/docx_read/docx_edit/docx_lint/docx_help) and CLI script fallback.
-- Added the `pdf-toolkit` external MCP plugin for creating, reading, and editing PDF documents with a full MCP server (pdf_create/pdf_read/pdf_edit/pdf_lint/pdf_help) and CLI script fallback.
+- Added the `docx` skill plugin for comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction using pandoc, docx-js, and python-docx.
+- Added the `pdf` skill plugin for comprehensive PDF manipulation including text/table extraction, PDF creation, merging/splitting, form handling, watermarking, and encryption using pypdf, pdfplumber, reportlab, and qpdf.
+- Added the `pptx` skill plugin for presentation creation, editing, and analysis with HTML-to-PPTX conversion, template-based workflows, and OOXML editing using html2pptx, PptxGenJS, and python-pptx.
+- Added the `xlsx` skill plugin for spreadsheet creation, editing, and analysis with formula preservation, financial modeling standards, and LibreOffice-based recalculation using openpyxl and pandas.
 - Added the `fakechat` channel plugin for testing GAKRCLI channel delivery, replies, edits, and file uploads through a localhost web UI.
+
+### Removed
+- Removed the `docx-toolkit` external MCP plugin (replaced by the `docx` skill plugin which uses standard tools like pandoc, python-docx, and docx-js for document operations).
+- Removed the `pdf-toolkit` external MCP plugin (replaced by the `pdf` skill plugin which uses standard tools like pypdf, pdfplumber, and reportlab for PDF operations).
 
 ### Fixed
 - Made the official marketplace manifest pass GakrCLI's plugin validator by moving the marketplace description into supported metadata.
