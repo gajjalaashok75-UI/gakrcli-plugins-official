@@ -1,253 +1,158 @@
 # GAKRCLI Plugins Official
 
-A curated directory of high-quality plugins for GAKRCLI, the next-generation AI-powered development environment.
+A curated directory of high-quality plugins for GAKRCLI - the next-generation AI-powered development environment.
 
-> Important: Make sure you trust a plugin before installing, updating, or using it. Always review plugin source code and verify the publisher.
+> **⚠️ Important:** Make sure you trust a plugin before installing, updating, or using it. Always review plugin source code and verify the publisher. GAKRCLI does not control what MCP servers, files, or other software are included in plugins and cannot verify that they will work as intended or that they won't change. See each plugin's homepage for more information.
 
-## What Is GAKRCLI?
+## 📊 Marketplace Stats
 
-GAKRCLI is a terminal-first AI coding agent for running powerful LLM workflows directly from your command line. It supports OpenAI, Anthropic, Gemini, DeepSeek, Ollama, GitHub Models, and many OpenAI-compatible providers while keeping one workflow for prompts, tools, agents, MCP servers, slash commands, skills, plugins, and streaming output.
+- **144 Plugins** available
+- **20 Internal Plugins** - Developed and maintained by GAKRCLI team
+- **15 External Plugins** - Community and partner contributions
+- **JSON Schema Validated** - All plugins follow strict validation rules
 
-The packaged command is `gakrcli`, and the recommended install is:
+## 📁 Repository Structure
 
-```bash
-npm install -g @gakr-gakr/gakrcli
-```
+- **`/plugins`** - Internal plugins developed and maintained by GAKRCLI team
+- **`/external_plugins`** - Third-party plugins from partners and the community
+- **`/schemas`** - JSON Schema for marketplace validation
+- **`.gakrcli-plugin/`** - Marketplace configuration and plugin registry
 
-Then start it with:
+## 🚀 Installation
 
-```bash
-gakrcli
-```
+Plugins can be installed directly from this marketplace via GAKRCLI's plugin system.
 
-Requirements: Node.js 20 or newer, plus `ripgrep` / `rg` in your PATH. The main GAKRCLI source repository is [gajjalaashok75-UI/GakrCLI](https://github.com/gajjalaashok75-UI/GakrCLI).
-
-## Marketplace Stats
-
-- **81 plugins** available
-- **70 skill plugins** generated from the souls library
-- **5 MCP plugins** for external services and developer platforms
-- **4 channel plugins** for messaging bridges
-- **2 external plugins**
-- Marketplace metadata is tracked in `.gakrcli-plugin/marketplace.json`
-
-## How To Use
-
-Install any plugin from this marketplace with:
-
+### Install via Command
 ```bash
 /plugin install {plugin-name}@gakrcli-plugins-official
 ```
 
-Examples:
-
-```bash
-/plugin install example-plugin@gakrcli-plugins-official
-/plugin install ai-engineer@gakrcli-plugins-official
-/plugin install vercel-deploy@gakrcli-plugins-official
-/plugin install github-mcp@gakrcli-plugins-official
-/plugin install telegram@gakrcli-plugins-official
-/plugin install fakechat@gakrcli-plugins-official
-/plugin install playwright@gakrcli-plugins-official
-/plugin install session-report@gakrcli-plugins-official
-/plugin install docx@gakrcli-plugins-official
-/plugin install pdf@gakrcli-plugins-official
-/plugin install pptx@gakrcli-plugins-official
-/plugin install xlsx@gakrcli-plugins-official
+### Install via UI
+Browse and install plugins through the GAKRCLI interface:
+```
+/plugin > Discover > Search for plugin
 ```
 
-Generated skill plugins include the same entry points:
+### Popular Plugins
 
-- Command: `/{plugin-name}:use`
-- Agent: `{plugin-name}-agent`
-- Skill file: `skills/{plugin-name}/SKILL.md`
+- **agent-sdk-dev** - Development kit for working with the GAKRCLI Agent SDK
+- **code-review** - Automated code review with specialized agents
+- **feature-dev** - Comprehensive feature development workflow
+- **frontend-design** - Create distinctive, production-grade frontend interfaces
+- **github** - Official GitHub MCP server for repository management
+- **mcp-server-dev** - Build and develop MCP servers and apps
 
-Example after installing `ai-engineer`:
+## 🤝 Contributing
 
-```text
-/ai-engineer:use
-```
+We welcome contributions from the community! 
 
-You can also ask GAKRCLI to use the installed skill or launch the matching agent by name.
+### Internal Plugins
 
-MCP plugins include `.mcp.json` files that connect GAKRCLI to external MCP servers. Channel plugins also include `.mcp.json` plus channel-specific skills such as `/telegram:configure`, `/discord:access`, or `/imessage:access`. External plugins may provide MCP integrations, standalone skills, scripts, or report templates depending on the plugin.
-
-Channel plugins need an explicit terminal startup flag so inbound messages can reach the active GAKRCLI session. For the official Telegram channel, start GAKRCLI with:
-
-```bash
-gakrcli --channels plugin:telegram@gakrcli-plugins-official
-```
-
-When running from a local checkout during development, use the built CLI directly:
-
-```bash
-node dist/cli.mjs --channels plugin:telegram@gakrcli-plugins-official
-```
-
-Then use `/reload-plugins` after installing or updating plugins, and check `/mcp` to confirm the channel MCP server is connected.
-
-## Repository Structure
-
-- `/skill-plugins` - Internal plugins and generated skill plugins
-- `/external-plugins` - External plugin integrations
-- `/channel-plugins` - Messaging channel plugins
-- `/mcp-plugins` - MCP server plugins
-- `/schemas` - JSON Schema for marketplace validation
-- `.gakrcli-plugin/` - Marketplace configuration and plugin registry
-- `/souls` - Source material used to generate the skill plugins
-
-Each plugin follows this layout:
-
-```text
-plugin-name/
-|-- .gakrcli-plugin/
-|   `-- plugin.json
-|-- commands/
-|-- agents/
-|-- skills/
-|-- hooks/
-|-- .mcp.json
-|-- LICENSE
-`-- README.md
-```
-
-Required files are `.gakrcli-plugin/plugin.json`, `README.md`, and `LICENSE`. Commands, agents, skills, hooks, and MCP configuration are optional.
-
-## Plugin Catalog
-
-### Development
-
-- `example-plugin` - Reference implementation showing the complete plugin structure.
-- `ai-engineer`
-- `blockchain-developer`
-- `coding-standards`
-- `data-engineer`
-- `data-storytelling`
-- `game-development`
-- `hugging-face-cli`
-- `hugging-face-dataset-viewer`
-- `landing-page-generator`
-- `langchain-architecture`
-- `llm-app-patterns`
-- `llm-prompt-optimizer`
-- `makepad-atlas`
-- `pytorch-patterns`
-- `rust-pro`
-- `scikit-learn`
-
-### Documentation And Content
-
-- `animejs-atlas`
-- `article-writing`
-- `cold-email`
-- `content-atlas`
-- `customer-support`
-- `docs-architect`
-- `docx`
-- `email-sequence`
-- `email-systems`
-- `graphify-windows`
-- `image-generation`
-- `marketing-ideas`
-- `marketing-psychology`
-- `pdf`
-- `plotly`
-- `podcast-generation`
-- `pptx`
-- `ppt-generation`
-- `product-atlas`
-- `video-generation`
-- `xlsx`
-
-### Design And Visualization
-
-- `brainstorming`
-- `chart-visualization`
-- `consulting-analysis`
-- `gakrcli-d3js-skill`
-- `github-deep-research`
-- `kpi-dashboard-design`
-- `langgraph`
-- `matplotlib`
-- `mermaid-expert`
-- `seaborn`
-- `stitch-ui-design`
-- `threejs-atlas`
-
-### Deployment And Automation
-
-- `cloudflare-workers-expert`
-- `git-hooks-automation`
-- `mlops-engineer`
-- `ml-pipeline-workflow`
-- `vercel-ai-sdk-expert`
-- `vercel-automation`
-- `vercel-deploy`
-
-### Security
-
-- `ethical-hacking-methodology`
-- `linux-shell-scripting`
-- `malware-analyst`
-- `network-engineer`
-
-### Database And Data Platforms
-
-- `hugging-face-datasets`
-- `nosql-expert`
-- `vector-database-engineer`
-
-### Monitoring
-
-- `business-analyst`
-- `langfuse`
-
-### Productivity And Business
-
-- `data-scientist`
-- `legal-advisor`
-- `market-research`
-- `startup-analyst`
-
-### MCP Plugins
-
-- `github-mcp` - GitHub repository, issue, pull request, and search workflows through MCP.
-- `gitlab-mcp` - GitLab repository, merge request, issue, wiki, and CI/CD workflows through MCP.
-- `google-firebase-mcp` - Firebase backend, hosting, auth, Firestore, functions, and storage workflows through MCP.
-- `greptile-mcp` - Greptile AI code review comments and pull request review workflows through MCP.
-- `terraform-mcp` - Terraform and Infrastructure as Code workflows through HashiCorp's Terraform MCP server.
-
-### Channel Plugins
-
-- `discord` - Discord bot channel bridge for routing messages to GAKRCLI.
-- `fakechat` - Localhost web chat channel for testing GAKRCLI channel delivery, replies, edits, and file uploads without an external service.
-- `imessage` - macOS iMessage channel bridge for routing Messages.app conversations to GAKRCLI.
-- `telegram` - Telegram bot channel bridge for routing Telegram messages to GAKRCLI.
+Internal plugins are developed by GAKRCLI team members. See `/plugins/example-plugin` for a reference implementation.
 
 ### External Plugins
 
-- `playwright` - Playwright browser automation and end-to-end testing MCP integration.
-- `session-report` - Interactive HTML report for local GAKRCLI session usage, token, cache, and prompt analytics.
+Third-party developers can submit plugins for inclusion in the marketplace. External plugins must meet quality and security standards for approval.
 
-For full plugin descriptions, source paths, keywords, and categories, see `.gakrcli-plugin/marketplace.json`.
+**Submission Requirements:**
+- Follow the standard plugin structure
+- Include comprehensive documentation
+- Pass JSON schema validation
+- Provide clear installation instructions
+- Include proper licensing information
 
-## Contributing
+To submit a plugin:
+1. Fork this repository
+2. Add your plugin to `/external_plugins/{your-plugin-name}`
+3. Update `.gakrcli-plugin/marketplace.json`
+4. Submit a pull request
 
-1. Fork this repository.
-2. Add your plugin under `/skill-plugins`, `/external-plugins`, `/channel-plugins`, or `/mcp-plugins`.
-3. Include `.gakrcli-plugin/plugin.json`, `README.md`, and `LICENSE`.
-4. Update `.gakrcli-plugin/marketplace.json`.
-5. Validate the marketplace JSON against `schemas/gakrcli-marketplace.schema.json`.
-6. Submit a pull request.
+### Development Resources
 
-Use `/skill-plugins/example-plugin` as the reference implementation.
+- **Plugin Development Guide**: `/plugins/plugin-dev`
+- **Example Plugin**: `/plugins/example-plugin`
+- **Schema Reference**: `/schemas/gakrcli-marketplace.schema.json`
 
-## License
+## 📦 Plugin Structure
 
-Please see each plugin's `LICENSE` file for specific licensing information.
+Each plugin follows a standard structure:
 
-## Support
+```
+plugin-name/
+├── .gakrcli-plugin/
+│   └── plugin.json      # Plugin metadata (required)
+├── .mcp.json            # MCP server configuration (optional)
+├── commands/            # Slash commands (optional)
+├── agents/              # Agent definitions (optional)
+├── skills/              # Skill definitions (optional)
+├── hooks/               # Event hooks (optional)
+├── LICENSE              # License file (required)
+└── README.md            # Documentation (required)
+```
 
-- Repository: https://github.com/gajjalaashok75-UI/gakrcli-plugins-official
-- Issues: https://github.com/gajjalaashok75-UI/gakrcli-plugins-official/issues
-- Discussions: https://github.com/gajjalaashok75-UI/gakrcli-plugins-official/discussions
+### Required Files
+
+- **`.gakrcli-plugin/plugin.json`** - Plugin metadata and configuration
+- **`README.md`** - Plugin documentation
+- **`LICENSE`** - License information
+
+### Optional Components
+
+- **`commands/`** - Custom slash commands
+- **`agents/`** - Specialized AI agents
+- **`skills/`** - Reusable skill definitions
+- **`hooks/`** - Event-driven automation
+- **`.mcp.json`** - MCP server integration
+
+## 📋 Marketplace Schema
+
+This repository uses a JSON Schema to validate the marketplace configuration:
+
+- **Schema Location**: `schemas/gakrcli-marketplace.schema.json`
+- **Marketplace Config**: `.gakrcli-plugin/marketplace.json`
+
+The schema validates:
+- Plugin metadata (name, description, version)
+- Source types (local, git URL, git subdirectory)
+- Categories and tags
+- Author information
+- LSP server configurations
+
+## 🔍 Plugin Categories
+
+- **Development** - Development tools and workflows
+- **Productivity** - Productivity enhancers and utilities
+- **Security** - Security scanning and analysis
+- **Database** - Database management and tools
+- **Deployment** - Deployment and infrastructure
+- **Monitoring** - Monitoring and observability
+- **Design** - Design and UI tools
+- **Learning** - Educational and learning resources
+
+## 📚 Documentation
+
+- **Plugin Development**: See `/plugins/plugin-dev` for comprehensive guides
+- **MCP Integration**: See `/plugins/mcp-server-dev` for MCP server development
+- **Skill Creation**: See `/plugins/skill-creator` for skill development
+- **Example Plugin**: See `/plugins/example-plugin` for reference implementation
+
+## 🔗 Links
+
+- **Repository**: https://github.com/gajjalaashok75-UI/gakrcli-plugins-official
+- **Issues**: https://github.com/gajjalaashok75-UI/gakrcli-plugins-official/issues
+- **Discussions**: https://github.com/gajjalaashok75-UI/gakrcli-plugins-official/discussions
+
+## 📄 License
+
+Please see each plugin's LICENSE file for specific licensing information. Most plugins use MIT or Apache 2.0 licenses.
+
+## 🆘 Support
+
+For support and questions:
+- **Email**: support@gakrcli.com
+- **GitHub Issues**: Report bugs and request features
+- **Documentation**: Check plugin-specific README files
+
+---
+
+**Made with ❤️ by the GAKRCLI Team**
